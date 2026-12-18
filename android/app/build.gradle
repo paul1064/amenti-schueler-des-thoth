@@ -1,0 +1,31 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace "dev.paul1064.amenti"
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "dev.paul1064.amenti"
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName "0.1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // Schlanker 60-FPS Native-WebView-Host + Haptics Bridge (~60 KB Basis-APK)
+}

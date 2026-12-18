@@ -1,0 +1,19 @@
+{
+  "name": "amenti-schueler-des-thoth",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AMENTI: Der Schüler des Thoth — Meilenstein 1 Vertical Slice (Tafel VIII, Kurven-Dash, Schutzkreis-Geste, 3 Smaragd-Glyphen)",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5178",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 5178",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "cap:sync": "npm run build && node scripts/sync-android.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vite": "^6.0.0"
+  }
+}

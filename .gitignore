@@ -1,16 +1,29 @@
-# Godot
+# Dependencies & Web Build
+node_modules/
+dist/
+
+# Godot (optional future port)
 .godot/
 .import/
 export/
 *.tmp
 
-# Android
+# Android & Signing (enthält lokale SDK-Pfade -> niemals committen)
 *.apk
 *.aab
+*.keystore
+*.jks
 .gradle/
 local.properties
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/public/
 
-# OS/editor
+# Env & OS/Editor
+.env
+.env.*
 .DS_Store
 Thumbs.db
 .idea/

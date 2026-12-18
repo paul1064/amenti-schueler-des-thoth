@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#070D0B" />
+    <title>AMENTI: Der Schüler des Thoth — Vertical Slice (Tafel VIII)</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <!-- Globale Kopfzeile -->
+      <header class="topbar">
+        <div class="brand-cluster">
+          <span class="brand-sigil" aria-hidden="true">◈</span>
+          <div>
+            <span class="brand-eyebrow">AMENTI · MEILENSTEIN 1</span>
+            <strong class="brand-title">Der Schüler des Thoth</strong>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button
+            type="button"
+            id="btn-audio-toggle"
+            class="ghost-btn"
+            aria-label="Klang und Resonanz umschalten"
+          >
+            🔊 Klang
+          </button>
+          <button
+            type="button"
+            id="btn-open-codex"
+            class="ghost-btn"
+            aria-label="Kodex und Steuerung öffnen"
+          >
+            📜 Kodex &amp; Steuerung
+          </button>
+        </div>
+      </header>
+
+      <!-- SCREEN 1: PYRAMIDEN-KAMMER (HUB & BLUME DES LEBENS) -->
+      <main id="screen-hub" class="screen-panel">
+        <section class="hero-card">
+          <div class="hero-badge">RAUMFALTE VIII · DER SCHLÜSSEL DER MYSTERIEN</div>
+          <h1>Unter der Großen Pyramide von Khem</h1>
+          <p class="hero-lead">
+            Du bist der letzte, unvollendete Schüler des Atlanters. Steige hinab in den Nebel am
+            Ende der Raum-Zeit, enttarne die <strong>Schlangenköpfe</strong> mit dem Klangwort
+            <em>KININIGEN</em> und entkomme den <strong>Hunden der Schranke</strong> durch
+            fließende Kurven und handgezeichnete Schutzkreise.
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" id="btn-start-run" class="primary-btn">
+              ☥ Abstieg starten (Story + Tafel VIII)
+            </button>
+            <button type="button" id="btn-quick-arena" class="secondary-btn">
+              ⚔ Direkt in die Arena (Schnelltest)
+            </button>
+          </div>
+          <div id="hub-meta-stats" class="meta-pill-row"></div>
+        </section>
+
+        <div class="hub-grid">
+          <!-- 4 Resonanz-Achsen -->
+          <section class="card-panel" aria-labelledby="axes-heading">
+            <div class="panel-header">
+              <h2 id="axes-heading">Die 4 Resonanz-Achsen</h2>
+              <span id="dominant-archetype" class="gold-tag">Sucher</span>
+            </div>
+            <div id="hub-resonance-list" class="resonance-grid"></div>
+          </section>
+
+          <!-- Kalte Blume des Lebens (Roguelite Meta-Segen) -->
+          <section class="card-panel" aria-labelledby="flower-heading">
+            <div class="panel-header">
+              <h2 id="flower-heading">Kalte Blume des Lebens</h2>
+              <span id="fragment-counter" class="emerald-tag">0 Erkenntnis-Splitter</span>
+            </div>
+            <p class="panel-subtext">
+              Bewahrt dein Bewusstsein bei einer Niederlage. Schalte dauerhafte Erinnerungs-Segen
+              für deine Abstiege frei:
+            </p>
+            <div id="hub-boons-list" class="boons-grid"></div>
+          </section>
+        </div>
+
+        <!-- 3 Aktive Smaragd-Glyphen -->
+        <section class="card-panel" aria-labelledby="glyphs-heading">
+          <div class="panel-header">
+            <h2 id="glyphs-heading">Aktives 3-Glyphen-Resonanzdeck</h2>
+            <span class="subtle-tag">Lädt durch Bewegung, Kurven &amp; Treffer</span>
+          </div>
+          <div id="hub-glyphs-preview" class="glyph-preview-grid"></div>
+        </section>
+      </main>
+
+      <!-- SCREEN 2: INTERAKTIVE STORY-BEGEGNUNG (80-DAYS-STIL) -->
+      <main id="screen-story" class="screen-panel" hidden>
+        <div class="story-layout">
+          <aside class="story-portrait-card">
+            <div id="story-portrait-slot" class="portrait-frame"></div>
+            <div id="story-speaker" class="story-speaker"></div>
+            <div id="story-axes-mini" class="story-axes-mini"></div>
+          </aside>
+
+          <section class="story-content-card" aria-labelledby="story-title">
+            <div id="story-badge" class="hero-badge"></div>
+            <h1 id="story-title"></h1>
+            <div id="story-outcome-toast" class="outcome-toast" hidden></div>
+            <div id="story-paragraphs" class="story-prose"></div>
+            <div id="story-choices" class="story-choices-list"></div>
+          </section>
+        </div>
+      </main>
+
+      <!-- SCREEN 3: TOP-DOWN 2D ACTION ARENA (TAFEL VIII) -->
+      <main id="screen-arena" class="arena-screen" hidden>
+        <canvas id="arena-canvas" aria-label="Spielfeld der Achten Smaragdtafel"></canvas>
+
+        <!-- Oberes Kampf-HUD -->
+        <div class="arena-hud-top">
+          <div class="hud-stat-group">
+            <div class="hud-bar-block">
+              <div class="hud-bar-label">
+                <span>Bewusstsein</span>
+                <strong id="hud-hp-text">100 / 100</strong>
+              </div>
+              <div class="hud-meter">
+                <div id="hud-hp-fill" class="hud-meter-fill fill-hp"></div>
+              </div>
+            </div>
+
+            <div class="hud-bar-block">
+              <div class="hud-bar-label">
+                <span>Kurven-Fluss</span>
+                <strong id="hud-curve-text">25%</strong>
+              </div>
+              <div class="hud-meter">
+                <div id="hud-curve-fill" class="hud-meter-fill fill-curve"></div>
+              </div>
+            </div>
+
+            <div class="hud-bar-block">
+              <div class="hud-bar-label">
+                <span>Winkel-Bindung</span>
+                <strong id="hud-angle-text">0%</strong>
+              </div>
+              <div class="hud-meter">
+                <div id="hud-angle-fill" class="hud-meter-fill fill-angle"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hud-wave-cluster">
+            <span id="hud-wave-badge" class="gold-tag">Welle 1 / 3</span>
+            <span id="hud-shield-badge" class="crimson-tag" hidden>Zinnober aktiv</span>
+            <button
+              type="button"
+              id="btn-arena-retreat"
+              class="ghost-btn compact-btn"
+              aria-label="Zurück zur Pyramiden-Kammer"
+            >
+              ✕ Kammer
+            </button>
+          </div>
+        </div>
+
+        <!-- Boss-Leiste (Welle 3) -->
+        <div id="hud-boss-bar" class="boss-bar" hidden>
+          <div class="boss-bar-header">
+            <strong id="hud-boss-name">Kothar · Herr des Scharfen Winkels</strong>
+            <span>8. Siegel-Wächter</span>
+          </div>
+          <div class="hud-meter boss-meter">
+            <div id="hud-boss-fill" class="hud-meter-fill fill-boss"></div>
+          </div>
+        </div>
+
+        <!-- Taktischer Hinweis / Zeitlupen-Banner -->
+        <div id="hud-banner" class="arena-banner" role="status" aria-live="polite"></div>
+
+        <!-- Unteres Touch- & Glyphen-Deck -->
+        <div class="arena-hud-bottom">
+          <!-- Virtueller Analog-Stick (Links) -->
+          <div
+            id="touch-stick-zone"
+            class="stick-zone"
+            aria-label="Virtueller Bewegungs-Stick"
+          >
+            <div class="stick-base">
+              <div id="touch-stick-knob" class="stick-knob"></div>
+            </div>
+            <span class="stick-caption">Bewegung · WASD</span>
+          </div>
+
+          <!-- 3 Rotierende / Aktive Smaragd-Glyphen (Mitte) -->
+          <div id="arena-glyph-dock" class="glyph-dock" role="group" aria-label="Smaragd-Glyphen"></div>
+
+          <!-- Rechte Aktions-Buttons (Kurven-Dash, Lichtstab, Gesten-Siegel) -->
+          <div class="action-cluster">
+            <button
+              type="button"
+              id="btn-gesture-mode"
+              class="action-btn btn-gesture"
+              aria-label="Zeitlupen-Gestenzeichnen aktivieren (Taste Q oder Rechtsklick-Ziehen)"
+            >
+              <span class="action-icon">◯</span>
+              <span class="action-label">Zeichnen</span>
+              <small id="hud-gesture-pct">100% · Q</small>
+            </button>
+            <button
+              type="button"
+              id="btn-curve-dash"
+              class="action-btn btn-dash"
+              aria-label="Kurven-Dash ausführen (Shift)"
+            >
+              <span class="action-icon">↷</span>
+              <span class="action-label">Kurve</span>
+              <small>Shift</small>
+            </button>
+            <button
+              type="button"
+              id="btn-staff-attack"
+              class="action-btn btn-attack"
+              aria-label="Lichtstab-Angriff (Leertaste)"
+            >
+              <span class="action-icon">✦</span>
+              <span class="action-label">Lichtstab</span>
+              <small>Space</small>
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <!-- SCREEN 4: RUN-AUSWERTUNG (TAFELSIEGEL ODER BLUME DES LEBENS) -->
+      <main id="screen-result" class="screen-panel" hidden>
+        <section class="result-card">
+          <div id="result-badge" class="hero-badge"></div>
+          <h1 id="result-title"></h1>
+          <p id="result-lead" class="hero-lead"></p>
+          <blockquote id="result-quote" class="tablet-quote"></blockquote>
+
+          <div id="result-stats-grid" class="stats-summary-grid"></div>
+
+          <div class="hero-cta-row">
+            <button type="button" id="btn-result-hub" class="primary-btn">
+              ☥ Zurück in die Pyramiden-Kammer
+            </button>
+            <button type="button" id="btn-result-retry" class="secondary-btn">
+              ↻ Tafel VIII sofort erneut betreten
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Natives Modal für Kodex & Steuerung (Modern Web Guidance Dialog Standard) -->
+    <dialog id="codex-dialog" closedby="any" aria-labelledby="codex-dialog-title">
+      <div class="dialog-inner">
+        <h1 id="codex-dialog-title">Kodex der Achten Tafel &amp; Steuerung</h1>
+        <div class="codex-columns">
+          <section>
+            <h2>Touch (Android) &amp; Maus/Tastatur</h2>
+            <ul class="codex-list">
+              <li>
+                <strong>Bewegen:</strong> Linker Touch-Stick oder <code>W A S D</code> /
+                Pfeiltasten.
+              </li>
+              <li>
+                <strong>Kurven-Dash:</strong> Button <em>Kurve</em> oder <code>Shift</code> /
+                <code>K</code> – zieht einen schützenden Bogen und löst Winkel-Bindung.
+              </li>
+              <li>
+                <strong>Lichtstab:</strong> Button <em>Lichtstab</em>, <code>Leertaste</code>,
+                <code>J</code> oder Links-Tap/-Klick ins Spielfeld.
+              </li>
+              <li>
+                <strong>Schutzkreis / Kurve zeichnen:</strong> Button <em>Zeichnen</em>
+                (<code>Q</code> / <code>E</code>) für Zeitlupe antippen und Finger/Maus über das
+                Feld ziehen – oder am Desktop direkt mit <strong>gedrückter rechter Maustaste</strong>
+                zeichnen!
+              </li>
+              <li>
+                <strong>3 Smaragd-Glyphen:</strong> Unten antippen oder Tasten <code>1</code>,
+                <code>2</code>, <code>3</code>.
+              </li>
+            </ul>
+          </section>
+          <section>
+            <h2>Geheimnisse von Tafel VIII</h2>
+            <ul class="codex-list">
+              <li>
+                <strong>Hunde der Schranke (Rot):</strong> Jagen rasend schnell auf starren Geraden.
+                Fliehe in <strong>Kurven</strong> oder locke sie in einen gezeichneten
+                <strong>Schutzkreis</strong>, um ihren Winkel-Kern zu brechen (<code>GEBROCHEN</code>
+                = doppelter Schaden!).
+              </li>
+              <li>
+                <strong>Schlangenköpfe (Gold → Violett):</strong> Tarnen sich als goldene Priester.
+                Entlarve sie frühzeitig mit dem Klangwort <strong>KININIGEN [1]</strong>!
+              </li>
+              <li>
+                <strong>Kothar (Welle 3):</strong> Projiziert ein rotierendes 90°-Winkel-Gitter.
+                Im Inneren deines gezeichneten Schutzkreises bist du vor den Strahlen geschützt.
+              </li>
+            </ul>
+          </section>
+        </div>
+        <form method="dialog" class="dialog-footer">
+          <button value="close" class="primary-btn" autofocus>Verstanden</button>
+        </form>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
