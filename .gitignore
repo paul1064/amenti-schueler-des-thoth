@@ -1,0 +1,17 @@
+# Godot
+.godot/
+.import/
+export/
+*.tmp
+
+# Android
+*.apk
+*.aab
+.gradle/
+local.properties
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
